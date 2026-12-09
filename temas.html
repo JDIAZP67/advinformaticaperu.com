@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADV &amp; Informática · Prueba de temas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #13233f 0%, transparent 45%), #080d18;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top { text-align: center; margin-bottom: 2.5rem; }
+    .tag {
+      display: inline-block;
+      background: rgba(59,130,246,0.14);
+      color: #22d3ee;
+      border: 1px solid rgba(6,182,212,0.3);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 0.6rem; }
+    .top p { color: #94a3b8; max-width: 680px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.35rem; }
+    .theme-card {
+      text-decoration: none;
+      color: inherit;
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .theme-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(6,182,212,0.5);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    /* Mini maqueta */
+    .mini { height: 170px; position: relative; overflow: hidden; padding: 14px; }
+    .mini-win {
+      width: 100%; height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .mini-bar { height: 18px; display: flex; align-items: center; gap: 4px; padding: 0 8px; }
+    .mini-bar i { width: 5px; height: 5px; border-radius: 50%; background: rgba(127,127,127,0.5); display: block; }
+    .mini-body { flex: 1; padding: 8px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 7px; }
+    .mini-col { display: flex; flex-direction: column; gap: 5px; }
+    .mini-line { height: 5px; border-radius: 3px; }
+    .mini-line.w80 { width: 80%; }
+    .mini-line.w60 { width: 60%; }
+    .mini-line.w40 { width: 40%; }
+    .mini-btn { width: 42%; height: 9px; border-radius: 4px; margin-top: 3px; }
+    .mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: auto; }
+    .mini-card { height: 22px; border-radius: 5px; }
+
+    /* Paletas de las mini maquetas */
+    .mini.negro { background: linear-gradient(160deg, #0b1220, #060a14); }
+    .mini.negro .mini-win { background: #111827; border: 1px solid rgba(255,255,255,0.08); }
+    .mini.negro .mini-bar { background: #0a0f1d; }
+    .mini.negro .mini-line { background: #3b4a63; }
+    .mini.negro .mini-btn { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    .mini.negro .mini-card { background: #162033; border: 1px solid rgba(255,255,255,0.07); }
+
+    .mini.marino { background: linear-gradient(160deg, #0b2c52, #06182e); }
+    .mini.marino .mini-win { background: #0b2546; border: 1px solid rgba(255,255,255,0.1); }
+    .mini.marino .mini-bar { background: #071a33; }
+    .mini.marino .mini-line { background: #3d5f8a; }
+    .mini.marino .mini-btn { background: linear-gradient(90deg, #3b82f6, #22d3ee); }
+    .mini.marino .mini-card { background: #0f2e55; border: 1px solid rgba(255,255,255,0.08); }
+
+    .mini.cielo { background: linear-gradient(160deg, #d6ebff, #eaf4ff); }
+    .mini.cielo .mini-win { background: #f4f9ff; border: 1px solid rgba(13,42,79,0.14); }
+    .mini.cielo .mini-bar { background: #e2f0ff; }
+    .mini.cielo .mini-line { background: #9db4cc; }
+    .mini.cielo .mini-btn { background: linear-gradient(90deg, #0284c7, #0369a1); }
+    .mini.cielo .mini-card { background: #ffffff; border: 1px solid rgba(13,42,79,0.12); }
+
+    .mini.blanco { background: linear-gradient(160deg, #eef2f8, #f7f9fc); }
+    .mini.blanco .mini-win { background: #ffffff; border: 1px solid rgba(15,23,42,0.12); }
+    .mini.blanco .mini-bar { background: #f2f6fb; }
+    .mini.blanco .mini-line { background: #b6c2d4; }
+    .mini.blanco .mini-btn { background: linear-gradient(90deg, #2563eb, #0891b2); }
+    .mini.blanco .mini-card { background: #ffffff; border: 1px solid rgba(15,23,42,0.1); }
+
+    .card-body { padding: 1.15rem 1.25rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .card-body h2 { font-size: 1.12rem; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+    .dot.negro { background: linear-gradient(135deg, #0a0f1d, #1d2a44); }
+    .dot.marino { background: linear-gradient(135deg, #071a33, #1d4ed8); }
+    .dot.cielo { background: linear-gradient(135deg, #dff2ff, #38bdf8); }
+    .dot.blanco { background: linear-gradient(135deg, #ffffff, #e2e8f0); }
+    .card-body p { color: #94a3b8; font-size: 0.86rem; line-height: 1.5; margin-bottom: 1rem; }
+    .open {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: #fff;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+    }
+    .theme-card:hover .open { filter: brightness(1.08); }
+    .note {
+      margin-top: 2.25rem;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .note strong { color: #f8fafc; }
+    .back {
+      display: inline-flex;
+      margin-top: 1.5rem;
+      color: #22d3ee;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <span class="tag">Vista previa de diseño</span>
+      <h1>Elige el tema del sitio</h1>
+      <p>Prueba las cuatro variantes de color y elige la que mejor represente a ADV &amp; Informática. También puedes cambiarlas en vivo desde el menú derecho del sitio.</p>
+    </header>
+
+    <div class="grid">
+      <a class="theme-card" href="index.html?tema=negro">
+        <div class="mini negro">
+          <div class="mini-win">
+            <div class="mini-bar"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-col">
+                <div class="mini-line w40"></div>
+                <div class="mini-line w80"></div>
+                <div class="mini-line w60"></div>
+                <div class="mini-btn"></div>
+                <div class="mini-cards"><div class="mini-card"></div><div class="mini-card"></div></div>
+              </div>
+              <div class="mini-col"><div class="mini-line"></div><div class="mini-line w80"></div><div class="mini-line w60"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2><span class="dot negro"></span> Tema negro</h2>
+          <p>Oscuro y tecnológico. El actual, ideal para resaltar los colores del logo y los degradados azules.</p>
+          <span class="open">Probar tema →</span>
+        </div>
+      </a>
+
+      <a class="theme-card" href="index.html?tema=marino">
+        <div class="mini marino">
+          <div class="mini-win">
+            <div class="mini-bar"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-col">
+                <div class="mini-line w40"></div>
+                <div class="mini-line w80"></div>
+                <div class="mini-line w60"></div>
+                <div class="mini-btn"></div>
+                <div class="mini-cards"><div class="mini-card"></div><div class="mini-card"></div></div>
+              </div>
+              <div class="mini-col"><div class="mini-line"></div><div class="mini-line w80"></div><div class="mini-line w60"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2><span class="dot marino"></span> Azul marino</h2>
+          <p>Profundo y corporativo. Transmite confianza y experiencia, con acentos cian luminosos.</p>
+          <span class="open">Probar tema →</span>
+        </div>
+      </a>
+
+      <a class="theme-card" href="index.html?tema=cielo">
+        <div class="mini cielo">
+          <div class="mini-win">
+            <div class="mini-bar"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-col">
+                <div class="mini-line w40"></div>
+                <div class="mini-line w80"></div>
+                <div class="mini-line w60"></div>
+                <div class="mini-btn"></div>
+                <div class="mini-cards"><div class="mini-card"></div><div class="mini-card"></div></div>
+              </div>
+              <div class="mini-col"><div class="mini-line"></div><div class="mini-line w80"></div><div class="mini-line w60"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2><span class="dot cielo"></span> Tema cielo</h2>
+          <p>Claro y fresco. Fondo celeste suave, textos azul marino y una lectura cómoda y moderna.</p>
+          <span class="open">Probar tema →</span>
+        </div>
+      </a>
+
+      <a class="theme-card" href="index.html?tema=blanco">
+        <div class="mini blanco">
+          <div class="mini-win">
+            <div class="mini-bar"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-col">
+                <div class="mini-line w40"></div>
+                <div class="mini-line w80"></div>
+                <div class="mini-line w60"></div>
+                <div class="mini-btn"></div>
+                <div class="mini-cards"><div class="mini-card"></div><div class="mini-card"></div></div>
+              </div>
+              <div class="mini-col"><div class="mini-line"></div><div class="mini-line w80"></div><div class="mini-line w60"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2><span class="dot blanco"></span> Tema blanco</h2>
+          <p>Limpio y formal. Máxima claridad y sobriedad para un sitio institucional y profesional.</p>
+          <span class="open">Probar tema →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="note">
+      <strong>Cómo probarlo:</strong> abre cada tarjeta para ver el sitio completo con ese tema.
+      También puedes cambiar el tema en cualquier momento desde el <strong>menú derecho → Tema visual</strong>,
+      o agregando <strong>?tema=negro</strong>, <strong>?tema=marino</strong>, <strong>?tema=cielo</strong> o
+      <strong>?tema=blanco</strong> al final de la dirección.
+    </div>
+
+    <a class="back" href="index.html">Ir al sitio con el último tema guardado →</a>
+  </main>
+</body>
+</html>
