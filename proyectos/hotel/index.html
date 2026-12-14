@@ -1,0 +1,96 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Brisa | Hotel 360°</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#87CEEB;color:#102236;font:14px system-ui}aside{position:fixed;width:210px;height:100%;background:#081927;color:white;padding:28px 17px}strong{font-size:24px;letter-spacing:-1px}aside small{color:#86ceff;display:block;margin:12px 0 24px}button,input,select{font:inherit;border:1px solid #dae6ee;border-radius:10px;padding:10px 13px;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.95);transform:translateY(-1px)}aside button{width:100%;text-align:left;background:none;border:0;margin:3px 0;padding:13px}aside input{color:#122334;width:100%}aside label{color:#aed0e5;margin-top:30px}.on,.primary{background:#006cae;color:white;border-color:transparent}aside .on{background:#193e59;color:#86d8ff}main{margin-left:210px;padding:26px 3%;position:relative}#waves{position:absolute;top:0;left:0;width:100%;height:285px;z-index:-1}header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}h1{margin:5px 0;font-size:30px}h2{font-size:19px;margin:12px 0}small,.muted{color:#536b80;font-size:12px}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.panel,article,dialog{padding:19px;background:white;border:1px solid #deebf3;border-radius:17px;box-shadow:0 5px 18px #16456908}article b{display:block;font-size:26px;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:9px}.room{text-align:left;background:var(--bg);border-color:color-mix(in srgb,var(--c) 26%,white);padding:11px}.room b{font-size:20px}.room small{display:block;margin:5px 0}.room span{font-size:11px;color:var(--c)}i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}.room svg{float:right;color:var(--c);width:23px}.s0{--c:#007753;--bg:#effcf6}.s1{--c:#bc293e;--bg:#fff2f3}.s2{--c:#936000;--bg:#fff8d6}.s2 i{background:#f3bc00}h3{font-size:15px;margin:22px 0 10px}label{display:block;margin:12px 0 5px;font-size:13px}form input,form select{width:100%}dialog{width:425px;color:inherit;max-width:94vw}dialog::backdrop{background:#03182b88;backdrop-filter:blur(3px)}form button{margin-top:14px}p{line-height:1.65;overflow-wrap:anywhere}.note{background:#eaf6ff;border-radius:10px;padding:12px}.line{padding:13px 0;border-bottom:1px solid #e0eaf1;overflow-wrap:anywhere}.line div{max-width:100%}footer{padding:18px 0;color:#163951;font-size:12px}@media(max-width:800px){aside{position:static;width:auto;padding:10px}aside button,aside input{width:auto;padding:8px;font-size:12px}aside small,aside label{display:inline;margin:5px}aside strong{display:block;font-size:18px}main{margin:0;padding:14px}#stats{grid-template-columns:1fr 1fr;gap:7px}article,.panel{padding:12px}article b{font-size:21px}h1{font-size:24px}}@media print{aside,main,button{display:none!important}dialog{position:static;border:0;width:100%;max-height:none}dialog::backdrop{background:white}}
+.panel{background:#ffffffdc}@media print{body{background:white}}@media screen{
+body{background:linear-gradient(125deg,#a0e4ff,#53c5ff 55%,#85dbff) fixed;color:#062542}
+aside{background:linear-gradient(165deg,#0c2843,#051426);overflow:auto;box-shadow:4px 0 22px #00336020}
+aside strong{font-size:21px;white-space:nowrap}
+aside .on{background:#15466b;box-shadow:inset 3px 0 #65d6ff;color:#fff}
+main{isolation:isolate;padding:32px 3.6%}
+#waves{height:210px;pointer-events:none}
+header{padding-bottom:38px}
+#stamp{font-weight:700;font-size:11px;letter-spacing:1.6px}
+h1{font-size:clamp(30px,3.1vw,44px);letter-spacing:-1.5px}
+#sub{font-weight:500}
+#actions .primary{background:#092846;color:white}
+#stats{gap:16px;margin:15px 0 24px}
+article,.panel,dialog{background:linear-gradient(125deg,#102f4bf7,#081d33f7);color:#f8fcff;border:1px solid #ffffff38;box-shadow:0 9px 22px #06345124}
+article{color:#cce5fa;font-weight:500}
+article b{color:white;font-size:clamp(21px,2vw,30px);letter-spacing:-.7px;overflow-wrap:anywhere}
+article .s0{background:#41e2aa}article .s1{background:#ff7186}article .s2{background:#ffda58}
+.panel small,dialog small{color:#c1d9ed}
+.panel button:not(.room),dialog button:not(.primary),.panel input,.panel select,dialog input,dialog select{color:#102b43;background:#f3faff}
+.note{color:#112d43}.line{border-color:#ffffff28}
+.room{color:#0c2841;border:0;border-left:4px solid var(--c);transition:transform .15s}
+.room small{color:#40576a}
+.room:hover{transform:translateY(-3px);box-shadow:0 4px 12px #0003;filter:none}
+.s2{border-left-color:#f4c440}
+h3{color:#93dcff;letter-spacing:.4px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffcc50;outline-offset:2px}
+footer{color:#092944;font-weight:500}
+@media(max-width:800px){
+main{padding:18px 12px}header{padding-bottom:26px}#waves{height:240px}
+#stats{gap:9px;margin:10px 0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{font-size:12px;padding:12px 9px}
+#actions{display:flex;gap:6px;flex-wrap:wrap}
+.panel .row h2,#search{width:100%}.panel select{flex:1;min-width:0;font-size:12px;padding:10px 4px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.room{padding:9px 7px}
+}
+}
+</style>
+<aside><strong>🌊 Brisa Hotel</strong><small>GESTIÓN HOTELERA · 360°</small><nav id=nav></nav><label for=month>Mes de caja</label><input type=month id=month onchange="render()"><hr style="opacity:.15;margin:18px 0"><button onclick="demo=!demo;openDB()" hidden id=mode></button><button onclick="backup()">↓ Descargar respaldo</button></aside>
+<main><svg id=waves viewBox="0 0 1100 300" preserveAspectRatio=none><path fill="#ffffff55" d="M0 125 C330 248 610 8 1100 120 V210 H0Z"/>
+<path fill="#ffffffbc" d="M0 141 C340 263 790 33 1100 124 V151 C740 74 420 275 0 154Z"/>
+<path fill="none" stroke="white" stroke-width="2" d="M0 112 C390 280 680 13 1100 101"/>
+<path fill="#ffffff44" d="M0 174 Q300 100 640 165 T1100 115 V210 H0Z"/></svg>
+<header><div><div id=stamp></div><h1 id=title></h1><div id=sub></div></div><div id=actions></div></header><section id=stats></section><section class=panel id=bodybox></section><footer>Versión 1 · Datos locales en este navegador · Hora de Perú · Usa datos ficticios durante las pruebas.</footer></main>
+<dialog id=dlg><div class=row><h2 id=heading></h2><button onclick="dlg.close()" aria-label=Cerrar>✕</button></div><form id=f></form></dialog>
+<script>
+const $=id=>document.getElementById(id), money=n=>'S/ '+(n/100).toFixed(2),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),now=()=>new Date(Date.now()-18000000).toISOString().slice(0,16).replace('T',' '),today=()=>now().slice(0,10),add=(date,n)=>new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10),fmt=d=>d.split('-').reverse().join('/'),types=['Simple','Doble','Matrimonial'],rates=[4000,5000,6500],states=['Disponible','Ocupada','Mantenimiento'],pages=['Vista 360°','Cobranza','Ingresos y gastos','Balance mensual','Habitaciones'],methods=['Efectivo','Yape','Plin','Tarjeta','Transferencia'],cats=['Luz','Agua','Internet','Lavado de sábanas','Limpieza','Materiales','Personal por turno','Mantenimiento','Otros'];
+let demo=true,db,page=0,key,filter=-1,floor=0,q='',snapshot;
+const active=r=>db.stays.find(s=>s.code==r.code&&!s.closed),statusOf=r=>active(r)?1:r.fix?2:0,total=s=>s.days*s.rate,paid=s=>db.cash.reduce((a,c)=>a+(c.stay===s.id?c.amount:0),0),due=s=>total(s)-paid(s),end=s=>add(s.start.slice(0,10),s.days)+' 12:00';
+function openDB(){
+key='BrisaHotel1'+demo;snapshot=sessionStorage.getItem(key);db=JSON.parse(snapshot);
+if(!db){db={rooms:Array.from({length:50},(_,i)=>({code:i<17?101+i:i<34?201+i-17:301+i-34,type:i<10?0:i<35?1:2,fix:demo&&[4,22,40].includes(i)?'Limpieza':''})),cash:[],stays:[]};
+if(demo){[1,3,7,10,11,15,17,20,21,25,29,31,34,36,38,39,43,46,49].forEach((i,j)=>{let r=db.rooms[i],s={id:j+1,code:r.code,name:'Huésped de prueba '+(j+1),dni:String(10000000+j),rate:rates[r.type],days:1+j%3,start:now()};db.stays.push(s);entry('Hospedaje',total(s)-(j%4?0:2000),methods[j%5],s.id)});entry('Limpieza',-8500,'Efectivo');entry('Internet',-12000,'Transferencia')}
+save()}go(0)}
+function entry(label,amount,method,stay=null,detail=''){db.cash.push({id:db.cash.length+1,date:now(),label,amount,method,stay,detail})}
+function save(){if(sessionStorage.getItem(key)!==snapshot){alert('Hay cambios en otra pestaña. Vuelve a intentar.');dlg.close();openDB();return}try{let data=JSON.stringify(db);sessionStorage.setItem(key,data);snapshot=data}catch(e){alert('No se pudo guardar. Revisa el almacenamiento.');location.reload();return}dlg.close();render()}
+function go(i){page=i;filter=-1;floor=0;q='';render()}
+function render(){
+let m=month.value||today().slice(0,7);month.value=m;
+$('mode').textContent=demo?'↗ Abrir hotel local':'↩ Volver a la demo';
+nav.innerHTML=pages.map((x,i)=>'<button class="'+(i===page?'on':'')+'" onclick="go('+i+')">'+['▦','◉','⇅','▥','⚙'][i]+'　'+x+'</button>').join('');
+stamp.textContent=(demo?'DEMOSTRACIÓN · ':'HOTEL LOCAL · ')+fmt(today());$('title').textContent=pages[page];sub.textContent=page===0?'50 habitaciones · 3 pisos · Salida a las 12:00 del mediodía':page===4?'Edita el tipo de cada habitación':page===1?'Estancias activas y recibos del mes':'Movimientos de caja · '+m;
+actions.innerHTML='<button onclick="move(-1)">− Gasto</button> <button class=primary onclick="checkin()">＋ Registrar huésped</button>';
+let rows=db.cash.filter(c=>c.date.startsWith(m)).reverse(),sum=a=>a.reduce((t,c)=>t+c.amount,0),inc=sum(rows.filter(c=>c.amount>0)),out=inc-sum(rows),live=db.stays.filter(s=>!s.closed),counts=states.map((x,i)=>db.rooms.filter(r=>statusOf(r)===i).length);
+stats.innerHTML=(page===0?[[ 'Ocupación actual',counts[1]*2+'%'],...states.map((x,i)=>['<i class=s'+i+'></i>'+x,counts[i]])]:page===4?[['Total',50],...types.map((x,i)=>[x,db.rooms.filter(r=>r.type===i).length])]:[['Ingresos',money(inc)],['Gastos',money(out)],['Saldo del mes',money(inc-out)],['Por cobrar*',money(live.reduce((a,s)=>a+due(s),0))]]).map(([x,n])=>'<article>'+x+'<b>'+n+'</b></article>').join('');
+if(page===0||page===4){bodybox.innerHTML='<div class=row><h2>Mapa de habitaciones</h2><select onchange="floor=+this.value;draw()">'+['Todos los pisos','Piso 1','Piso 2','Piso 3'].map((x,i)=>'<option value='+i+(floor===i?' selected':'')+'>'+x+'</option>').join('')+'</select><select onchange="filter=+this.value;draw()">'+['Todos los estados',...states].map((x,i)=>'<option value='+(i-1)+(filter===i-1?' selected':'')+'>'+x+'</option>').join('')+'</select><input id=search placeholder="Habitación, DNI o nombre" oninput="q=this.value;draw()"></div><div id=mapbox></div>';search.value=q;draw();return}
+let html='<small>* Saldo pendiente de todas las estancias activas, independiente del mes seleccionado.</small>';
+if(page===1)html+='<h2>Huéspedes actuales</h2>'+(live.map(s=>'<div class="row line"><div><b>'+s.code+' · '+esc(s.name)+'</b><br>Salida '+fmt(end(s).slice(0,10))+' · 12:00</div><button onclick="room('+s.code+')">Saldo '+money(due(s))+' ›</button></div>').join('')||'Sin huéspedes');
+if(page===2)html+='<p><button onclick="move(1)">＋ Otro ingreso</button></p>';
+if(page===3){html+='<h2>Resumen por categoría</h2>';for(let label of new Set(rows.map(c=>c.label))){let v=sum(rows.filter(c=>c.label===label));html+='<div class="line row">'+label+'<b>'+money(v)+'</b></div><div style="height:5px;background:'+(v>0?'#0ca47c':'#eb6370')+';width:'+Math.abs(v)*100/Math.max(inc,out)+'%"></div>'}html+='<p class=note>Balance de caja del mes '+m+'　<b>'+money(inc-out)+'</b></p>'}
+html+='<h2>Movimientos · '+m+'</h2>'+(rows.filter(c=>page!==1||c.stay).map(c=>'<div class="row line"><div>'+esc(description(c))+'<br><small>'+c.date+' · '+c.method+'</small></div><button onclick="receipt('+c.id+')">'+money(c.amount)+' ›</button></div>').join('')||'Sin movimientos');bodybox.innerHTML=html}
+function draw(){mapbox.innerHTML=[1,2,3].map(p=>{let list=db.rooms.filter(r=>(!floor||floor===p)&&Math.floor(r.code/100)===p&&(filter===-1||filter===statusOf(r))&&[r.code,active(r)?.name,active(r)?.dni].join(' ').toLowerCase().includes(q.trim().toLowerCase()));return list.length?'<h3>Piso 0'+p+'　<small>'+list.length+' habitaciones</small></h3><div class=grid>'+list.map(r=>{let i=statusOf(r),s=active(r);return '<button class="room s'+i+'" onclick="room('+r.code+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 20V10h20v10M2 16h20M4 10V5h16v5M7 10V8h4v2m2 0V8h4v2"/></svg><b>'+r.code+'</b><small>'+types[r.type]+' · S/ '+rates[r.type]/100+'</small><span><i></i>'+(s&&end(s)<=now()?'Salida vencida':states[i])+'</span></button>'}).join('')+'</div>':''}).join('')||'<p>Sin coincidencias.</p>'}
+const field=(label,k,attrs='')=>'<label>'+label+'<input required name='+k+' '+attrs+'></label>',select=(label,k,a)=>'<label>'+label+'<select name='+k+'>'+a.map(x=>'<option>'+x+'</option>').join('')+'</select></label>',method=select('Medio de pago','method',methods),amount=field('Importe (S/)','amount','type=number min=0.01 step=0.01'),days=field('Noches','days','type=number min=1 max=365 value=1'),btn=x=>'<button class=primary>'+x+'</button>';
+function modal(t,h,fn){heading.textContent=t;f.innerHTML=h;f.oninput=null;f.onsubmit=e=>{e.preventDefault();if(fn)fn(Object.fromEntries(new FormData(f)))};dlg.showModal()}
+function room(code){let r=db.rooms.find(x=>x.code===code),s=active(r),t='Habitación '+code;
+if(page===4){modal(t,select('Tipo','type',types)+btn('Guardar tipo')+'<p>La tarifa de una estancia ya iniciada se conserva.</p>',v=>{r.type=types.indexOf(v.type);save()});f.elements.type.value=types[r.type];return}
+if(r.fix)return modal(t,'<p>'+esc(r.fix)+'</p>'+btn('Marcar disponible'),()=>{r.fix='';save()});
+if(!s)return checkin(code);
+modal(t,'<p><b>'+esc(s.name)+'</b> · DNI '+s.dni+'<br>Entrada '+s.start+'<br>Salida '+end(s)+(end(s)<=now()?' · Vencida':'')+'<br>'+s.days+' noche(s) × '+money(s.rate)+' = '+money(total(s))+'<br>Pagado '+money(paid(s))+'</p><p class=note>Saldo '+money(due(s))+'</p>'+(due(s)?amount+method+btn('Cobrar'):'<button type=button class=primary onclick="checkout('+code+')">Confirmar salida y pasar a limpieza</button>')+' <button type=button onclick="extendStay('+code+')">Ampliar estancia</button>',v=>{let n=Math.round(v.amount*100);if(n>due(s)||!n)return;entry('Hospedaje',n,v.method,s.id);save();receipt(db.cash.length)});
+if(due(s))f.elements.amount.max=f.elements.amount.value=due(s)/100}
+function checkout(code){const r=db.rooms.find(x=>x.code===code);active(r).closed=now();r.fix='Limpieza después de salida';save()}
+function extendStay(code){let s=active({code});modal('Agregar noches',days+'<p id=quote></p>'+btn('Confirmar ampliación'),v=>{s.days+=+v.days;save();room(code)});f.oninput=()=>{let n=+f.elements.days.value;if(n>=1&&n<=365)quote.textContent='Adicional '+money(n*s.rate)+' · Salida '+add(end(s).slice(0,10),n)+' 12:00'};f.oninput()}
+function fixRoom(code){modal('Mantenimiento · '+code,field('Motivo','reason','maxlength=100 pattern=".*\\S.*"')+btn('Bloquear habitación'),v=>{db.rooms.find(r=>r.code===code).fix=v.reason;save()})}
+function checkin(code){let free=db.rooms.filter(r=>!statusOf(r));if(!free.length)return alert('No quedan habitaciones disponibles');
+modal('Registrar huésped',select('Habitación disponible','code',free.map(r=>r.code+' · '+types[r.type]+' · '+money(rates[r.type])))+field('DNI','dni','pattern="[0-9]{8}" maxlength=8 inputmode=numeric placeholder="8 dígitos"')+field('Nombres y apellidos','guest','maxlength=90 pattern=".*\\S.*"')+days+'<p class=note id=quote></p>'+field('Pago inicial (S/) · 0 para dejar pendiente','amount','type=number min=0 step=0.01')+method+btn('Registrar estancia')+' <button type=button onclick="fixRoom(+f.elements.code.value.slice(0,3))">Mantenimiento</button>',v=>{let r=free.find(x=>x.code===+v.code.slice(0,3)),s={id:db.stays.length+1,code:r.code,name:v.guest.trim(),dni:v.dni,days:+v.days,rate:rates[r.type],start:now()},n=Math.round(v.amount*100);if(db.stays.some(a=>!a.closed&&a.dni===s.dni))return alert('DNI con estancia activa');db.stays.push(s);if(n)entry('Hospedaje',n,v.method,s.id);save();if(n)receipt(db.cash.length)});
+let el=f.elements;if(code)el.code.selectedIndex=free.findIndex(x=>x.code===code);
+f.oninput=e=>{if(e&&!['days','code'].includes(e.target.name))return;let n=+el.days.value;if(n<1||n>365)return;let t=rates[free[el.code.selectedIndex].type]*n;quote.textContent='Salida '+fmt(add(today(),n))+' · 12:00 | Total '+money(t);el.amount.max=el.amount.value=t/100};f.oninput()}
+function move(sign){modal(sign<0?'Registrar gasto':'Otro ingreso',(sign<0?select('Categoría','cat',cats):'')+'<div id=shift hidden>'+select('Turno','turn',['Mañana','Tarde','Noche'])+'</div>'+field('Detalle o responsable','detail','maxlength=120 pattern=".*\\S.*"')+amount+method+btn('Guardar movimiento'),v=>{entry(v.cat||'Otro ingreso',sign*Math.round(v.amount*100),v.method,null,v.detail+(v.cat===cats[6]?' · '+v.turn:''));save()});if(sign<0)f.elements.cat.onchange=()=>shift.hidden=f.elements.cat.value!==cats[6]}
+function description(c){let s=db.stays.find(a=>a.id===c.stay);return c.label+' · '+(s?s.code+' · '+s.name:c.detail)}
+function receipt(id){let c=db.cash[id-1],s=db.stays.find(a=>a.id===c.stay);modal('Recibo interno #'+String(id).padStart(5,'0'),'<p>Brisa Hotel '+(demo?' · DEMO':'')+'<br>'+c.date+' · '+c.method+'</p><p>'+esc(description(c))+(s?'<br>DNI '+s.dni+' · Entrada '+s.start+'<br>Tarifa por noche '+money(s.rate):'')+'</p><h2>'+money(c.amount)+'</h2><small>Sin validez tributaria</small><br><button type=button onclick="window.print()">Imprimir / PDF</button>')}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Hotel-'+(demo?'demo-':'')+today()+'.json';a.click()}
+openDB();setInterval(()=>{if(!dlg.open&&page===0)draw()},30000)
+</script></html>
